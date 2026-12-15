@@ -2,6 +2,7 @@ package main
 
 import (
 	"fmt"
+	"math/rand"
 )
 
 const (
@@ -9,32 +10,21 @@ const (
 	CHUNKS = 8
 )
 
-// generateRandomElements generates random elements.
+// generateRandomElements возвращает слайс заданного размера, заполненный случайными положительными числами.
 func generateRandomElements(size int) []int {
-	// ваш код здесь
-}
+	if size <= 0 {
+		return nil
+	}
 
-// maximum returns the maximum number of elements.
-func maximum(data []int) int {
-	// ваш код здесь
-}
+	elements := make([]int, size)
+	for i := range elements {
+		elements[i] = rand.Int()
+	}
 
-// maxChunks returns the maximum number of elements in a chunks.
-func maxChunks(data []int) int {
-	// ваш код здесь
+	return elements
 }
 
 func main() {
-	fmt.Printf("Генерируем %d целых чисел", SIZE)
-	// ваш код здесь
-
-	fmt.Println("Ищем максимальное значение в один поток")
-	// ваш код здесь
-
-	fmt.Printf("Максимальное значение элемента: %d\nВремя поиска: %d ms\n", max, elapsed)
-
-	fmt.Printf("Ищем максимальное значение в %d потоков", CHUNKS)
-	// ваш код здесь
-
-	fmt.Printf("Максимальное значение элемента: %d\nВремя поиска: %d ms\n", max, elapsed)
+	fmt.Printf("Генерируем %d целых чисел\n", SIZE)
+	generateRandomElements(SIZE)
 }
