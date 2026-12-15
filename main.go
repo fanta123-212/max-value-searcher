@@ -24,6 +24,22 @@ func generateRandomElements(size int) []int {
 	return elements
 }
 
+// maximum возвращает максимальное значение элемента слайса. Для пустого слайса возвращает 0.
+func maximum(data []int) int {
+	if len(data) == 0 {
+		return 0
+	}
+
+	maxValue := data[0]
+	for _, value := range data[1:] {
+		if value > maxValue {
+			maxValue = value
+		}
+	}
+
+	return maxValue
+}
+
 func main() {
 	fmt.Printf("Генерируем %d целых чисел\n", SIZE)
 	generateRandomElements(SIZE)
