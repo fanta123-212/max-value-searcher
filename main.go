@@ -3,6 +3,7 @@ package main
 import (
 	"fmt"
 	"math/rand"
+	"sync"
 )
 
 const (
@@ -38,6 +39,35 @@ func maximum(data []int) int {
 	}
 
 	return maxValue
+}
+
+// maxChunks возвращает максимальное значение элемента слайса, обрабатывая его части в CHUNKS горутинах.
+// Если элементов меньше, чем CHUNKS, поиск выполняется в один поток.
+func maxChunks(data []int) int {
+	if len(data) < CHUNKS {
+		return maximum(data)
+	}
+
+	chunkSize := len(data) / CHUNKS
+	chunkMaxValues := make([]int, CHUNKS)
+
+	var wg sync.WaitGroup
+	for i := 0; i < CHUNKS; i++ {
+		start := i * chunkSize
+		end := start + chunkSize
+		if i == CHUNKS-1 {
+			end = len(data)
+		}
+
+		wg.Add(1)
+		go func(index int, chunk []int) {
+			defer wg.Done()
+			chunkMaxValues[index] = maximum(chunk)
+		}(i, data[start:end])
+	}
+	wg.Wait()
+
+	return maximum(chunkMaxValues)
 }
 
 func main() {
