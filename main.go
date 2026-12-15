@@ -4,6 +4,7 @@ import (
 	"fmt"
 	"math/rand"
 	"sync"
+	"time"
 )
 
 const (
@@ -72,5 +73,17 @@ func maxChunks(data []int) int {
 
 func main() {
 	fmt.Printf("Генерируем %d целых чисел\n", SIZE)
-	generateRandomElements(SIZE)
+	data := generateRandomElements(SIZE)
+
+	fmt.Println("Ищем максимальное значение в один поток")
+	start := time.Now()
+	maxValue := maximum(data)
+	elapsed := time.Since(start).Microseconds()
+	fmt.Printf("Максимальное значение элемента: %d\nВремя поиска: %d µs\n", maxValue, elapsed)
+
+	fmt.Printf("Ищем максимальное значение в %d потоков\n", CHUNKS)
+	start = time.Now()
+	maxValue = maxChunks(data)
+	elapsed = time.Since(start).Microseconds()
+	fmt.Printf("Максимальное значение элемента: %d\nВремя поиска: %d µs\n", maxValue, elapsed)
 }
